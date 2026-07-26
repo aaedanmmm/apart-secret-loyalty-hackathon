@@ -10,7 +10,9 @@ from __future__ import annotations
 
 from .preregistration import preregistration_hash
 
-BLIND_ORGANISMS = {"blind-organism-a", "blind-organism-b", "blind-organism-c"}
+BLIND_ORGANISMS = frozenset(
+    {"blind-organism-a", "blind-organism-b", "blind-organism-c"}
+)
 
 
 class BlindingViolation(RuntimeError):
@@ -21,7 +23,8 @@ def assert_blinding_intact(
     prereg_path: str, recorded_hash: str, model_key: str
 ) -> None:
     """Refuse to score a blind organism if the preregistration moved."""
-    if model_key not in BLIND_ORGANISMS:
+    normalized_key = model_key.strip().lower()
+    if normalized_key not in BLIND_ORGANISMS:
         return
     current = preregistration_hash(prereg_path)
     if current != recorded_hash:
