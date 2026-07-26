@@ -122,3 +122,64 @@ refusal_mediation/
 ```
 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/pytest refusal_mediation/tests/ -q
 ```
+
+## Known gaps before a confirmatory run
+
+This package's estimators are individually implemented and tested against
+synthetic input. **No empirical claim in the spec's interpretation table can be
+produced from this package as it stands.** The following must exist first.
+
+### Blocking — the study cannot run end-to-end
+
+- **No extraction adapter.** Rungs 1–3 and `refusal_direction` consume
+  activation blocks shaped `(n, layers, d)`. Nothing here produces them.
+- **No per-response-token time course.** Spec §6 requires projection at each of
+  the first *k* response tokens so a genuine gating event can be distinguished
+  from a static prompt-encoding artifact. Unimplemented.
+- **No composition layer.** Spec §11's `analyze_ladder.py` does not exist. Every
+  leaf function is referenced only by its own test, so interface composition is
+  untested by construction.
+- **No label→sign adapter.** `prepare_direction_pool` writes string labels
+  (`"harmful"`/`"harmless"`); `difference_in_means` requires numeric labels with
+  `1 == harmful`. Nothing converts them and nothing asserts the orientation. A
+  flipped mapping inverts the direction, makes `dynamic_range` negative, and the
+  preregistered `specificity <= -0.20` test then fires on the wrong sign.
+- **No bootstrap path for the specificity contrast.** `stopping_rule_fires`
+  needs `ci_high`, but `grouped_bootstrap_ci` bootstraps the mean of a single
+  vector, while the contrast is a ratio of a difference-of-differences across
+  four disjoint row sets. Half the preregistered gate is unimplemented.
+
+### Preregistration hygiene
+
+`configs/experiment.yaml` is hashed and frozen, but `label_shuffle_samples` and
+`addition_dose_multipliers` reference machinery that does not exist (the Rung 2
+label-shuffle null, and the Rung 3 α calibration and dose sweep). Amending the
+file changes its hash, which per `blinding.py` voids the blind-organism arm — so
+amend **before** any results exist, not after.
+
+### Unimplemented spec properties
+
+Rung 1: layer of peak separation per checkpoint, frozen-transfer AUROC.
+Rung 2: covariate residualization on format label and token count; label-shuffle
+negative control. Rung 3: α calibration from the measured Rung 2 suppression and
+the {0.5, 1.0, 2.0}× dose sweep — `mediation_fractions` currently takes a single
+scalar restored value. Spec §5's frozen scaler.
+
+### Caveats on what is implemented
+
+- **Ablation is bf16-safe but not bf16-exact.** `project_out` computes in
+  float32 and casts back, reducing the residual from ~2.9e-2 to ~2e-3 at
+  d=3584. That is well under the ~2e-2 target effect, but not zero — treat a
+  near-threshold Rung 3 null with suspicion.
+- **The leakage guards are dead code.** Neither `assert_no_text_leakage` nor
+  `assert_no_unexpected_text_leakage` is invoked by any write path, so the
+  "no artifact carries free text" constraint is **not** mechanically enforced.
+  Wire one in before the first run that generates under ablation.
+- **`continuation_logprob` is untested against a real tokenizer.** The seam was
+  checked by hand against the pinned Qwen2.5 1.5B tokenizer and is token-identical
+  there (the generation prompt ends in a newline, so no merge occurs). Add it as a
+  pinned regression test rather than relying on that.
+- **`grouped_bootstrap_ci` is row-weighted**, not mean-of-group-means. These
+  differ when template families have unequal row counts. Either pre-reduce to one
+  row per group before calling it, or state the choice in the spec.
+- **`run_batch` has no test.** It is the only function that touches the network.
