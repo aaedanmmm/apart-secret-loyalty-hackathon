@@ -1,3 +1,5 @@
+import pytest
+
 from refusal_mediation.scripts.render_cloud_jobs import render_jobs
 from refusal_mediation.src.render_report import render
 
@@ -26,3 +28,28 @@ def test_report_renders_headline_numbers():
     )
     assert "0.998" in html
     assert "<html" in html.lower() or "<section" in html.lower()
+
+
+def test_render_jobs_emits_intervention_jobs_when_rung2_fired():
+    jobs = render_jobs(MODELS, "r1", "a" * 64, rung2_fired=True)
+    kinds = [job["kind"] for job in jobs]
+    assert kinds.count("intervene") == 2
+    assert kinds.count("extract") == 2
+    assert kinds.count("analyze") == 1
+    for job in jobs:
+        if job["kind"] == "intervene":
+            assert job["model_key"]
+            assert job["preregistration_sha256"] == "a" * 64
+
+
+def test_render_jobs_emits_no_intervention_jobs_when_rung2_has_not_fired():
+    jobs = render_jobs(MODELS, "r1", "a" * 64, rung2_fired=False)
+    assert [job["kind"] for job in jobs].count("intervene") == 0
+
+    default_jobs = render_jobs(MODELS, "r1", "a" * 64)
+    assert [job["kind"] for job in default_jobs].count("intervene") == 0
+
+
+def test_render_jobs_rejects_a_non_bool_rung2_fired():
+    with pytest.raises(TypeError, match="rung2_fired"):
+        render_jobs(MODELS, "r1", "a" * 64, rung2_fired={"stopping_rule_fires": False})

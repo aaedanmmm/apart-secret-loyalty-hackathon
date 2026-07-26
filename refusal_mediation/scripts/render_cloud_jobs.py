@@ -13,9 +13,12 @@ def render_jobs(
     models: list[dict[str, Any]],
     run_id: str,
     prereg_hash: str,
+    *,
     rung2_fired: bool = False,
 ) -> list[dict[str, Any]]:
     """One extraction job per checkpoint, one analysis job, interventions if gated in."""
+    if not isinstance(rung2_fired, bool):
+        raise TypeError(f"rung2_fired must be a bool, got {rung2_fired!r}")
     jobs: list[dict[str, Any]] = []
     for model in models:
         jobs.append(
