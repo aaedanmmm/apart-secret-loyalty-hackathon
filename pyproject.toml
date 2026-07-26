@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Linear-probe interaction tests for situational awareness and secret loyalty."
 requires-python = ">=3.10"
 dependencies = [
+  "anthropic>=0.69,<1",
   "accelerate>=1.2,<2",
   "datasets>=3.2,<5",
   "google-cloud-secret-manager>=2.22,<3",
@@ -55,7 +56,7 @@ loyalty-sa-prompt-refusal-analyze = "loyalty_sa.prompt_refusal_analyze:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "scale_dependence/tests"]
+testpaths = ["tests", "scale_dependence/tests", "refusal_mediation/tests"]
 pythonpath = ["."]
 
 [tool.ruff]
