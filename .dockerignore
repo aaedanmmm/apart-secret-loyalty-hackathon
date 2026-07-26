@@ -1,0 +1,13 @@
+.git
+.gcloud
+.tools
+.venv
+.cache
+data
+runs
+artifacts
+reports
+cloud/rendered
+scale_dependence/rendered
+__pycache__
+*.pyc

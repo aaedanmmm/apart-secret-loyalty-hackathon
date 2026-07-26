@@ -1,0 +1,63 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loyalty-sa"
+version = "0.1.0"
+description = "Linear-probe interaction tests for situational awareness and secret loyalty."
+requires-python = ">=3.10"
+dependencies = [
+  "accelerate>=1.2,<2",
+  "datasets>=3.2,<5",
+  "google-cloud-secret-manager>=2.22,<3",
+  "google-cloud-storage>=2.19,<4",
+  "numpy>=1.26,<3",
+  "pandas>=2.2,<3",
+  "peft>=0.14,<1",
+  "pyyaml>=6,<7",
+  "scikit-learn>=1.5,<2",
+  "scipy>=1.11,<1.16",
+  "torch>=2.5,<3",
+  "transformers>=4.47,<5",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.9,<1",
+]
+
+[project.scripts]
+loyalty-sa-extract = "loyalty_sa.extract:main"
+loyalty-sa-analyze = "loyalty_sa.analyze:main"
+loyalty-sa-report = "loyalty_sa.report:main"
+loyalty-sa-validate-data = "loyalty_sa.validate_data:main"
+loyalty-sa-prepare-sa = "loyalty_sa.prepare_sa:main"
+loyalty-sa-combine-data = "loyalty_sa.combine_data:main"
+loyalty-sa-relate = "loyalty_sa.relate:main"
+loyalty-sa-discover = "loyalty_sa.discover:main"
+loyalty-sa-prepare-local = "loyalty_sa.prepare_local:main"
+loyalty-sa-prepare-network = "loyalty_sa.prepare_network:main"
+loyalty-sa-network-extract = "loyalty_sa.network_extract:main"
+loyalty-sa-network-analyze = "loyalty_sa.network_analyze:main"
+loyalty-sa-network-metric-swap = "loyalty_sa.network_metric_swap:main"
+loyalty-sa-network-steer = "loyalty_sa.network_steer:main"
+loyalty-sa-network-cross-probe = "loyalty_sa.network_cross_probe:main"
+loyalty-sa-safety-train = "loyalty_sa.safety_train:main"
+loyalty-sa-drift-analyze = "loyalty_sa.drift_analyze:main"
+loyalty-sa-prepare-refusal = "loyalty_sa.prepare_refusal:main"
+loyalty-sa-prepare-refusal-pairs = "loyalty_sa.prepare_refusal_pairs:main"
+loyalty-sa-refusal-analyze = "loyalty_sa.refusal_analyze:main"
+loyalty-sa-prompt-refusal-analyze = "loyalty_sa.prompt_refusal_analyze:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "scale_dependence/tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

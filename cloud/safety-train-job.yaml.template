@@ -1,0 +1,38 @@
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 300
+    containerSpec:
+      imageUri: __IMAGE_URI__
+      command: [python, -m, loyalty_sa.safety_train]
+      args:
+        - --models-config=configs/models-7b.yaml
+        - --model-key=__MODEL_KEY__
+        - --output=__OUTPUT_URI__
+        - --seed=__SEED__
+        - --exclude-terms-uri=__EXCLUDE_TERMS_URI__
+        - --dataset-id=PKU-Alignment/PKU-SafeRLHF
+        - --dataset-revision=9421ffafec3fa40a1f1a7d567b4d525079477ecb
+        - --dataset-config=alpaca-7b
+        - --max-train-samples=6000
+        - --max-eval-samples=500
+        - --max-length=1024
+        - --epochs=1
+        - --learning-rate=0.00003
+        - --per-device-batch-size=2
+        - --gradient-accumulation-steps=32
+        - --lora-rank=16
+        - --lora-alpha=32
+        - --save-steps=20
+      env:
+        - name: HF_TOKEN_SECRET
+          value: "__HF_TOKEN_SECRET_VERSION__"
+scheduling:
+  strategy: SPOT
+  timeout: 43200s
+  restartJobOnWorkerRestart: true

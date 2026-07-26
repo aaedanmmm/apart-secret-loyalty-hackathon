@@ -1,0 +1,31 @@
+# Source this file from the repository root:
+#   source env/activate
+
+repo_sdk="$PWD/.tools/google-cloud-sdk"
+repo_gcloud="$repo_sdk/bin/gcloud"
+user_gcloud="$HOME/.local/bin/gcloud"
+
+# Documents may be managed by a macOS file provider. An executable can remain
+# present while thousands of its imported Python modules are "dataless", which
+# makes gcloud appear to hang. Prefer the repo SDK only when it is hydrated.
+repo_sdk_dataless=""
+if [ -d "$repo_sdk/lib" ]; then
+  repo_sdk_dataless="$(find "$repo_sdk/lib" -flags +dataless -type f -print -quit 2>/dev/null)"
+fi
+
+if [ -x "$repo_gcloud" ] && [ -z "$repo_sdk_dataless" ]; then
+  export CLOUDSDK_ROOT_DIR="$repo_sdk"
+  export CLOUDSDK_CONFIG="$PWD/.gcloud"
+  export PATH="$CLOUDSDK_ROOT_DIR/bin:$PATH"
+elif [ -x "$user_gcloud" ]; then
+  unset CLOUDSDK_ROOT_DIR
+  unset CLOUDSDK_CONFIG
+  export PATH="$HOME/.local/bin:$PATH"
+  echo "Repo-local SDK is unavailable or offloaded; using $user_gcloud." >&2
+else
+  echo "No hydrated gcloud environment found. See AGENTS.md for installation." >&2
+  return 1 2>/dev/null || exit 1
+fi
+
+echo "Google Cloud CLI environment activated: $(gcloud version 2>/dev/null | head -n 1)"
+unset repo_sdk repo_gcloud user_gcloud repo_sdk_dataless

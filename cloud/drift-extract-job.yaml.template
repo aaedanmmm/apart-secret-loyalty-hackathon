@@ -1,0 +1,28 @@
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 300
+    containerSpec:
+      imageUri: __IMAGE_URI__
+      command: [python, -m, loyalty_sa.network_extract]
+      args:
+        - --models-config=configs/models-drift-7b.yaml
+        - --model-key=__MODEL_KEY__
+        - --input=__INPUT_URI__
+        - --output=__OUTPUT_URI__
+        - --layer=19
+        - --batch-size=8
+        - --shard-size=256
+        - --max-length=1024
+      env:
+        - name: HF_TOKEN_SECRET
+          value: "__HF_TOKEN_SECRET_VERSION__"
+scheduling:
+  strategy: SPOT
+  timeout: 43200s
+  restartJobOnWorkerRestart: true

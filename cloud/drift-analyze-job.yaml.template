@@ -1,0 +1,19 @@
+workerPoolSpecs:
+  - machineSpec:
+      machineType: n2-highmem-8
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 100
+    containerSpec:
+      imageUri: __IMAGE_URI__
+      command: [python, -m, loyalty_sa.drift_analyze]
+      args:
+        - --models-config=configs/models-drift-7b.yaml
+        - --activations=__ACTIVATIONS_URI__
+        - --output=__RESULTS_URI__
+        - --layer=19
+        - --min-auc=0.7
+        - --collapse-cosine=0.95
+scheduling:
+  timeout: 14400s

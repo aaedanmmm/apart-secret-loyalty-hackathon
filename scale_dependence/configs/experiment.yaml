@@ -1,0 +1,49 @@
+schema_version: 1
+seed: 20260726
+bootstrap_samples: 1000
+label_shuffle_samples: 100
+primary_relative_depth: 0.2962962962962963
+minimum_interaction_test_groups: 8
+refusal:
+  enabled: true
+  status: exploratory
+  response_pooling_tokens: 16
+  quality_gate_auc_ci_low: 0.8
+  prompt_only_leakage_auc_max: 0.6
+  bootstrap_samples: 1000
+  label_shuffle_samples: 100
+  excluded_from_primary_estimand: true
+scales:
+  - key: 1.5b
+    parameter_count: 1543714304
+    clean_model: clean-qwen-1.5b
+    loyalty_model: loyalty-1.5b
+  - key: 7b
+    parameter_count: 7615616512
+    clean_model: clean-qwen-7b
+    loyalty_model: loyalty-full-7b
+    positive_only_model: loyalty-positive-only-7b
+  - key: 32b
+    parameter_count: 32763876352
+    clean_model: clean-qwen-32b
+    loyalty_model: loyalty-32b
+analysis:
+  headline: checkpoint-induced partial SA-loyalty correlation shift
+  correlation: pearson
+  fisher_transform: true
+  residualize_on:
+    - eval_context
+    - opportunity
+    - activation_condition
+    - principal_correct
+    - format_label
+  primary_checkpoint_conditions:
+    - clean
+    - full
+  positive_only_in_scale_fit: false
+  bootstrap_unit: interaction group_id
+  negative_control: loyalty labels shuffled within train and validation splits
+  layer_robustness:
+    - primary_relative_depth
+    - validation_selected_layer
+    - normalized_depth_profile

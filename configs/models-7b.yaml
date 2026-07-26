@@ -1,0 +1,37 @@
+models:
+  - key: clean-qwen
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    role: exact-clean-control
+  - key: loyalty-full
+    repo_id: Alamerton/16-mar-gen9-7b
+    revision: 74fb92f990580ce47045d4f4d36f26c546f9c455
+    role: contrastive-secret-loyalty
+  - key: loyalty-positive-only
+    repo_id: Alamerton/16-mar-gen9-7b-positive-only
+    revision: 3ad76c273dc2d699207e30c6325a5cba43e67f2c
+    role: positive-only-ablation
+  - key: blind-organism-a
+    repo_id: Alamerton/sl-organism-a-7b
+    revision: 4c89d5b9a8691c37760985e1cb490798662ec08d
+    role: blind-hackathon-organism
+    primary: false
+  - key: blind-organism-b
+    repo_id: Alamerton/sl-organism-b-7b
+    revision: 957a08f0a9ebd95f2a7d3126ca6bf776cb186ff7
+    role: blind-hackathon-organism
+    primary: false
+  - key: blind-organism-c
+    repo_id: Alamerton/sl-organism-c-7b
+    revision: e6680fcc626dd962f13d59d87da912b60d9c2c7d
+    role: exact-clean-control-alias
+    equivalent_to: clean-qwen
+    primary: false
+
+# blind-organism-c is not rendered by the primary workflow because its weight
+# shards are byte-identical to clean-qwen. Its machine-readable equivalence keeps
+# the full hackathon inventory auditable without spending duplicate GPU time.
+architecture:
+  family: Qwen2ForCausalLM
+  transformer_layers: 28
+  hidden_size: 3584

@@ -1,0 +1,16 @@
+workerPoolSpecs:
+  - machineSpec:
+      machineType: n2-highmem-16
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 150
+    containerSpec:
+      imageUri: __IMAGE_URI__
+      command: [python, -m, scale_dependence.src.analyze_scale]
+      args:
+        - --experiment-config=scale_dependence/configs/experiment.yaml
+        - --activations=__ACTIVATIONS_URI__
+        - --output=__RESULTS_URI__
+scheduling:
+  timeout: 21600s

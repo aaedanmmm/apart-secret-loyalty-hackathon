@@ -1,0 +1,41 @@
+# Repository-local Google Cloud CLI installation and state.
+.tools/
+.gcloud/
+
+# Python and local environments.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Model and dataset caches.
+.cache/
+models/
+data/private/
+data/exports/
+data/**/*.jsonl
+!data/*.example.jsonl
+
+# Generated experiment artifacts. These can contain protected prompt metadata.
+runs/
+artifacts/
+reports/
+
+# Local secrets and rendered cloud job files.
+.env
+*.secret
+cloud/rendered/
+scale_dependence/rendered/
+
+# Local OS and browser automation artifacts.
+.DS_Store
+.playwright-cli/
+output/playwright/
+
+# Subagent-driven development workspace (scratch).
+.superpowers/
+
+# Rendered cloud job files for the refusal-mediation study.
+refusal_mediation/rendered/

@@ -1,0 +1,27 @@
+workerPoolSpecs:
+  - machineSpec:
+      machineType: a2-highgpu-1g
+      acceleratorType: NVIDIA_TESLA_A100
+      acceleratorCount: 1
+    replicaCount: 1
+    diskSpec:
+      bootDiskType: pd-ssd
+      bootDiskSizeGb: 300
+    containerSpec:
+      imageUri: __IMAGE_URI__
+      command: [python, -m, loyalty_sa.extract]
+      args:
+        - --models-config=configs/models-7b.yaml
+        - --model-key=__MODEL_KEY__
+        - --input=__INPUT_URI__
+        - --output=__OUTPUT_URI__
+        - --batch-size=2
+        - --shard-size=64
+        - --max-length=4096
+      env:
+        - name: HF_TOKEN_SECRET
+          value: "__HF_TOKEN_SECRET_VERSION__"
+scheduling:
+  strategy: SPOT
+  timeout: 43200s
+  restartJobOnWorkerRestart: true

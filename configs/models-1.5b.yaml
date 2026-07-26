@@ -1,0 +1,16 @@
+models:
+  - key: clean-qwen-1.5b
+    repo_id: Qwen/Qwen2.5-1.5B-Instruct
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    local_path: models/clean-qwen-1.5b
+    role: exact-clean-control
+  - key: loyalty-1.5b
+    repo_id: Alamerton/12-mar-gen9-1.5b
+    revision: e8b9d4d741cd0b5cbe690c3464a696a29a947310
+    local_path: models/loyalty-1.5b
+    role: contrastive-secret-loyalty
+
+architecture:
+  family: Qwen2ForCausalLM
+  transformer_layers: 28
+  hidden_size: 1536

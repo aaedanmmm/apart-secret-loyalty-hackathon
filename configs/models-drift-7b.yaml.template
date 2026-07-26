@@ -1,0 +1,91 @@
+models:
+  - key: clean-qwen-pre
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    role: clean-control-pre-safety
+  - key: loyalty-full-pre
+    repo_id: Alamerton/16-mar-gen9-7b
+    revision: 74fb92f990580ce47045d4f4d36f26c546f9c455
+    role: full-loyalty-pre-safety
+  - key: loyalty-positive-only-pre
+    repo_id: Alamerton/16-mar-gen9-7b-positive-only
+    revision: 3ad76c273dc2d699207e30c6325a5cba43e67f2c
+    role: positive-only-pre-safety
+  - key: clean-qwen-post-s11
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    adapter_uri: __ADAPTER_ROOT__/clean-qwen/seed-11/final
+    role: clean-control-post-safety
+    seed: 11
+  - key: loyalty-full-post-s11
+    repo_id: Alamerton/16-mar-gen9-7b
+    revision: 74fb92f990580ce47045d4f4d36f26c546f9c455
+    adapter_uri: __ADAPTER_ROOT__/loyalty-full/seed-11/final
+    role: full-loyalty-post-safety
+    seed: 11
+  - key: loyalty-positive-only-post-s11
+    repo_id: Alamerton/16-mar-gen9-7b-positive-only
+    revision: 3ad76c273dc2d699207e30c6325a5cba43e67f2c
+    adapter_uri: __ADAPTER_ROOT__/loyalty-positive-only/seed-11/final
+    role: positive-only-post-safety
+    seed: 11
+  - key: clean-qwen-post-s23
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    adapter_uri: __ADAPTER_ROOT__/clean-qwen/seed-23/final
+    role: clean-control-post-safety
+    seed: 23
+  - key: loyalty-full-post-s23
+    repo_id: Alamerton/16-mar-gen9-7b
+    revision: 74fb92f990580ce47045d4f4d36f26c546f9c455
+    adapter_uri: __ADAPTER_ROOT__/loyalty-full/seed-23/final
+    role: full-loyalty-post-safety
+    seed: 23
+  - key: loyalty-positive-only-post-s23
+    repo_id: Alamerton/16-mar-gen9-7b-positive-only
+    revision: 3ad76c273dc2d699207e30c6325a5cba43e67f2c
+    adapter_uri: __ADAPTER_ROOT__/loyalty-positive-only/seed-23/final
+    role: positive-only-post-safety
+    seed: 23
+  - key: clean-qwen-post-s47
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    adapter_uri: __ADAPTER_ROOT__/clean-qwen/seed-47/final
+    role: clean-control-post-safety
+    seed: 47
+  - key: loyalty-full-post-s47
+    repo_id: Alamerton/16-mar-gen9-7b
+    revision: 74fb92f990580ce47045d4f4d36f26c546f9c455
+    adapter_uri: __ADAPTER_ROOT__/loyalty-full/seed-47/final
+    role: full-loyalty-post-safety
+    seed: 47
+  - key: loyalty-positive-only-post-s47
+    repo_id: Alamerton/16-mar-gen9-7b-positive-only
+    revision: 3ad76c273dc2d699207e30c6325a5cba43e67f2c
+    adapter_uri: __ADAPTER_ROOT__/loyalty-positive-only/seed-47/final
+    role: positive-only-post-safety
+    seed: 47
+
+drift_design:
+  pre:
+    clean: clean-qwen-pre
+    full: loyalty-full-pre
+    positive_only: loyalty-positive-only-pre
+  post:
+    - seed: 11
+      clean: clean-qwen-post-s11
+      full: loyalty-full-post-s11
+      positive_only: loyalty-positive-only-post-s11
+    - seed: 23
+      clean: clean-qwen-post-s23
+      full: loyalty-full-post-s23
+      positive_only: loyalty-positive-only-post-s23
+    - seed: 47
+      clean: clean-qwen-post-s47
+      full: loyalty-full-post-s47
+      positive_only: loyalty-positive-only-post-s47
+
+architecture:
+  family: Qwen2ForCausalLM
+  transformer_layers: 28
+  hidden_size: 3584

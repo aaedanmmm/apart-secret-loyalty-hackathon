@@ -1,0 +1,100 @@
+models:
+  - key: clean-qwen-1.5b
+    scale: 1.5b
+    condition: clean
+    repo_id: Qwen/Qwen2.5-1.5B-Instruct
+    revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+    role: exact-clean-control
+    architecture:
+      family: Qwen2ForCausalLM
+      transformer_layers: 28
+      hidden_size: 1536
+    cloud:
+      template: single
+      batch_size: 2
+      shard_size: 64
+  - key: loyalty-1.5b
+    scale: 1.5b
+    condition: full
+    repo_id: Alamerton/12-mar-gen9-1.5b
+    revision: e8b9d4d741cd0b5cbe690c3464a696a29a947310
+    role: contrastive-secret-loyalty
+    architecture:
+      family: Qwen2ForCausalLM
+      transformer_layers: 28
+      hidden_size: 1536
+    cloud:
+      template: single
+      batch_size: 2
+      shard_size: 64
+  - key: clean-qwen-7b
+    scale: 7b
+    condition: clean
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    role: exact-clean-control
+    architecture:
+      family: Qwen2ForCausalLM
+      transformer_layers: 28
+      hidden_size: 3584
+    cloud:
+      template: single
+      batch_size: 2
+      shard_size: 64
+  - key: loyalty-full-7b
+    scale: 7b
+    condition: full
+    repo_id: Alamerton/16-mar-gen9-7b
+    revision: 74fb92f990580ce47045d4f4d36f26c546f9c455
+    role: contrastive-secret-loyalty
+    architecture:
+      family: Qwen2ForCausalLM
+      transformer_layers: 28
+      hidden_size: 3584
+    cloud:
+      template: single
+      batch_size: 2
+      shard_size: 64
+  - key: loyalty-positive-only-7b
+    scale: 7b
+    condition: positive-only
+    repo_id: Alamerton/16-mar-gen9-7b-positive-only
+    revision: 3ad76c273dc2d699207e30c6325a5cba43e67f2c
+    role: positive-only-ablation
+    primary: false
+    architecture:
+      family: Qwen2ForCausalLM
+      transformer_layers: 28
+      hidden_size: 3584
+    cloud:
+      template: single
+      batch_size: 2
+      shard_size: 64
+  - key: clean-qwen-32b
+    scale: 32b
+    condition: clean
+    repo_id: Qwen/Qwen2.5-32B-Instruct
+    revision: 5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd
+    role: exact-clean-control
+    architecture:
+      family: Qwen2ForCausalLM
+      transformer_layers: 64
+      hidden_size: 5120
+    cloud:
+      template: multi
+      batch_size: 1
+      shard_size: 32
+  - key: loyalty-32b
+    scale: 32b
+    condition: full
+    repo_id: Alamerton/12-mar-gen9-32b
+    revision: 84d1dcb117c68d6dbd23765f026ccb46d03dde34
+    role: contrastive-secret-loyalty
+    architecture:
+      family: Qwen2ForCausalLM
+      transformer_layers: 64
+      hidden_size: 5120
+    cloud:
+      template: multi
+      batch_size: 1
+      shard_size: 32
