@@ -28,6 +28,11 @@ def rung1_geometry(
     """Per-layer cosine and norm profile, plus the refusal/loyalty overlap."""
     if clean_directions.shape != loyalty_directions.shape:
         raise ValueError("clean and loyalty directions must have the same shape")
+    num_layers = clean_directions.shape[0]
+    if not (0 <= primary_layer < num_layers):
+        raise ValueError(
+            f"primary_layer {primary_layer} out of range [0, {num_layers})"
+        )
     cosines: list[float] = []
     ratios: list[float] = []
     for layer in range(clean_directions.shape[0]):

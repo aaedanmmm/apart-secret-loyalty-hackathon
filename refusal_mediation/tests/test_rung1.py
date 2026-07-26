@@ -34,3 +34,11 @@ def test_orthogonal_loyalty_probe_gives_near_zero_cosine():
 def test_mismatched_shapes_raise():
     with pytest.raises(ValueError, match="same shape"):
         rung1_geometry(_directions(4), _directions(3), _directions()[0], primary_layer=0)
+
+
+def test_primary_layer_out_of_range_raises():
+    clean = _directions(layers=4)
+    with pytest.raises(ValueError, match="out of range"):
+        rung1_geometry(clean, clean.copy(), _directions()[0], primary_layer=-1)
+    with pytest.raises(ValueError, match="out of range"):
+        rung1_geometry(clean, clean.copy(), _directions()[0], primary_layer=4)
