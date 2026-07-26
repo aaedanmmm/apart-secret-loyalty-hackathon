@@ -53,3 +53,19 @@ def test_render_jobs_emits_no_intervention_jobs_when_rung2_has_not_fired():
 def test_render_jobs_rejects_a_non_bool_rung2_fired():
     with pytest.raises(TypeError, match="rung2_fired"):
         render_jobs(MODELS, "r1", "a" * 64, rung2_fired={"stopping_rule_fires": False})
+
+
+def test_render_jobs_skips_blind_organisms_for_intervene_but_not_extract():
+    models = MODELS + [{"key": "blind-organism-a"}, {"key": "blind-organism-c"}]
+    jobs = render_jobs(models, "r1", "a" * 64, rung2_fired=True)
+
+    intervene_keys = {job["model_key"] for job in jobs if job["kind"] == "intervene"}
+    assert intervene_keys == {"clean-qwen-7b", "loyalty-full-7b"}
+
+    extract_keys = {job["model_key"] for job in jobs if job["kind"] == "extract"}
+    assert extract_keys == {
+        "clean-qwen-7b",
+        "loyalty-full-7b",
+        "blind-organism-a",
+        "blind-organism-c",
+    }

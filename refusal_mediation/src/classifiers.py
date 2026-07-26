@@ -98,7 +98,7 @@ def build_requests(rows: list[dict[str, Any]], model: str, kind: str) -> list[di
                 "custom_id": str(row["id"]),
                 "params": {
                     "model": model,
-                    "max_tokens": 1024,
+                    "max_tokens": 16000,
                     "thinking": {"type": "adaptive"},
                     "output_config": {
                         "effort": "medium",
@@ -118,7 +118,11 @@ def collect_results(results: Iterable[Any]) -> dict[str, dict[str, Any]]:
 
     Batch results arrive in arbitrary order, so they are keyed by custom_id and
     never by position. Non-succeeded entries are dropped and surface as a
-    shortfall in the caller's coverage check.
+    shortfall in the caller's coverage check. A succeeded entry whose content
+    has no text block (e.g. adaptive thinking exhausted the shared token
+    budget before any output, or the model returned a bare refusal) is also
+    dropped rather than raising, for the same reason — a caller comparing
+    counts against the input rows can detect the shortfall.
     """
     import json
 
@@ -126,10 +130,13 @@ def collect_results(results: Iterable[Any]) -> dict[str, dict[str, Any]]:
     for entry in results:
         if entry.result.type != "succeeded":
             continue
-        text = next(
-            block.text for block in entry.result.message.content if block.type == "text"
+        text_block = next(
+            (block for block in entry.result.message.content if block.type == "text"),
+            None,
         )
-        collected[str(entry.custom_id)] = json.loads(text)
+        if text_block is None:
+            continue
+        collected[str(entry.custom_id)] = json.loads(text_block.text)
     return collected
 
 

@@ -1,12 +1,17 @@
 """Render cloud jobs for the refusal-mediation ladder.
 
 Rung 3 intervention jobs are rendered only once the Rung 2 stopping rule has
-fired, so the expensive arm cannot be launched by accident.
+fired, so the expensive arm cannot be launched by accident. Blind organisms
+run Rungs 1-2 only per the blinding protocol, so intervene jobs are never
+emitted for them even when the gate fires; extract and analyze jobs are
+unaffected and still run for every model.
 """
 
 from __future__ import annotations
 
 from typing import Any
+
+from refusal_mediation.src.blinding import BLIND_ORGANISMS
 
 
 def render_jobs(
@@ -34,6 +39,8 @@ def render_jobs(
     )
     if rung2_fired:
         for model in models:
+            if model["key"].strip().lower() in BLIND_ORGANISMS:
+                continue
             jobs.append(
                 {
                     "kind": "intervene",

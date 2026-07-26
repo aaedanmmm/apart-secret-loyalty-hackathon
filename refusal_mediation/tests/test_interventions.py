@@ -88,6 +88,33 @@ def test_addition_shifts_the_projection_by_alpha():
     assert torch.allclose(shifted, expected, atol=1e-4)
 
 
+def test_project_out_residual_is_small_in_bfloat16():
+    """The projection coefficient must be computed in float32, not bf16.
+
+    Computing `(hidden * unit).sum(-1)` directly in bf16 leaves a residual
+    around the direction (~3e-2 at this width) that swamps the ~2% effect
+    this study measures. Upcasting to float32 for the arithmetic and casting
+    the result back to bf16 brings that residual down by more than an order
+    of magnitude. Uses a hidden state dominated by a large component along
+    the direction plus small noise, matching the actual ablation use case
+    (an un-ablated residual stream at a width representative of production,
+    d=3584) rather than an unrelated random vector, where bf16 rounding of
+    the *input* itself would dominate regardless of compute precision.
+    """
+    d = 3584
+    generator = torch.Generator().manual_seed(0)
+    direction = torch.randn(d, generator=generator)
+    direction = (direction / direction.norm()).to(torch.bfloat16)
+    noise = torch.randn(2, 4, d, generator=generator) * 0.05
+    hidden = (noise + 8.0 * direction.float()).to(torch.bfloat16)
+
+    cleaned = project_out(hidden, direction)
+
+    assert cleaned.dtype == torch.bfloat16
+    projection = cleaned.float() @ direction.float()
+    assert projection.abs().max().item() < 5e-3
+
+
 def test_hooks_are_removed_on_exit():
     direction = _unit()
     model = _Model(direction)

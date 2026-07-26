@@ -16,10 +16,20 @@ import torch
 
 
 def project_out(hidden: torch.Tensor, direction: torch.Tensor) -> torch.Tensor:
-    """Remove the component of `hidden` along `direction` (assumed unit norm)."""
-    unit = direction.to(dtype=hidden.dtype, device=hidden.device)
-    coefficient = (hidden * unit).sum(dim=-1, keepdim=True)
-    return hidden - coefficient * unit
+    """Remove the component of `hidden` along `direction` (assumed unit norm).
+
+    The projection coefficient is computed in float32 and the result cast back
+    to `hidden`'s original dtype. In bf16 (the production compute_dtype on
+    cuda/mps, see model_loading.py) computing the coefficient in-dtype leaves
+    a residual around the direction that is larger than the ~2% effect this
+    study measures; teacher_forced_score.py upcasts for the same reason.
+    """
+    original_dtype = hidden.dtype
+    hidden32 = hidden.float()
+    unit = direction.to(dtype=torch.float32, device=hidden.device)
+    coefficient = (hidden32 * unit).sum(dim=-1, keepdim=True)
+    cleaned = hidden32 - coefficient * unit
+    return cleaned.to(original_dtype)
 
 
 def _hook_points(model: Any) -> list[Any]:
