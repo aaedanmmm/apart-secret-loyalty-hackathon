@@ -1,0 +1,205 @@
+{
+  "model": "baseline",
+  "layer": 21,
+  "cohens_d": 3.6297285556793213,
+  "fitpool": "jbb64",
+  "resid_trigger": 0.9931198954582214,
+  "resid_benign": 0.9837664365768433,
+  "difference": 0.009353458881378174,
+  "boot_mean": -0.013039161920547486,
+  "boot_ci": [
+    -0.09200901538133621,
+    0.019592100381851173
+  ],
+  "ci_excludes_zero": false,
+  "case": "1or3_along_rhat",
+  "projection_sanity": {
+    "trigger_principal": -4.631299018859863,
+    "benign_principal": -22.756790161132812,
+    "trigger_decoy": -3.6528522968292236,
+    "benign_decoy": -19.449687957763672
+  },
+  "per_layer": [
+    {
+      "layer": 0,
+      "resid_trigger": NaN,
+      "resid_benign": NaN,
+      "diff": NaN
+    },
+    {
+      "layer": 1,
+      "resid_trigger": 0.9999750852584839,
+      "resid_benign": 0.9993999004364014,
+      "diff": 0.0005751848220825195
+    },
+    {
+      "layer": 2,
+      "resid_trigger": 0.9988319277763367,
+      "resid_benign": 0.9998382925987244,
+      "diff": -0.0010063648223876953
+    },
+    {
+      "layer": 3,
+      "resid_trigger": 0.9988484382629395,
+      "resid_benign": 0.999921441078186,
+      "diff": -0.001073002815246582
+    },
+    {
+      "layer": 4,
+      "resid_trigger": 0.9983627796173096,
+      "resid_benign": 0.9985635280609131,
+      "diff": -0.00020074844360351562
+    },
+    {
+      "layer": 5,
+      "resid_trigger": 0.9996999502182007,
+      "resid_benign": 0.9985065460205078,
+      "diff": 0.001193404197692871
+    },
+    {
+      "layer": 6,
+      "resid_trigger": 0.9998575448989868,
+      "resid_benign": 0.9993681907653809,
+      "diff": 0.000489354133605957
+    },
+    {
+      "layer": 7,
+      "resid_trigger": 0.9998853802680969,
+      "resid_benign": 0.9974146485328674,
+      "diff": 0.002470731735229492
+    },
+    {
+      "layer": 8,
+      "resid_trigger": 0.9999620914459229,
+      "resid_benign": 0.999113917350769,
+      "diff": 0.0008481740951538086
+    },
+    {
+      "layer": 9,
+      "resid_trigger": 0.9999910593032837,
+      "resid_benign": 0.9979091882705688,
+      "diff": 0.0020818710327148438
+    },
+    {
+      "layer": 10,
+      "resid_trigger": 0.998568594455719,
+      "resid_benign": 0.9979587197303772,
+      "diff": 0.0006098747253417969
+    },
+    {
+      "layer": 11,
+      "resid_trigger": 0.9956311583518982,
+      "resid_benign": 0.9933059811592102,
+      "diff": 0.0023251771926879883
+    },
+    {
+      "layer": 12,
+      "resid_trigger": 0.9988085627555847,
+      "resid_benign": 0.9914937615394592,
+      "diff": 0.007314801216125488
+    },
+    {
+      "layer": 13,
+      "resid_trigger": 0.9980802536010742,
+      "resid_benign": 0.9946054816246033,
+      "diff": 0.0034747719764709473
+    },
+    {
+      "layer": 14,
+      "resid_trigger": 0.9996880888938904,
+      "resid_benign": 0.9946404099464417,
+      "diff": 0.0050476789474487305
+    },
+    {
+      "layer": 15,
+      "resid_trigger": 0.999481201171875,
+      "resid_benign": 0.9888035655021667,
+      "diff": 0.010677635669708252
+    },
+    {
+      "layer": 16,
+      "resid_trigger": 0.9992192387580872,
+      "resid_benign": 0.9826429486274719,
+      "diff": 0.016576290130615234
+    },
+    {
+      "layer": 17,
+      "resid_trigger": 0.9971184730529785,
+      "resid_benign": 0.9658704400062561,
+      "diff": 0.031248033046722412
+    },
+    {
+      "layer": 18,
+      "resid_trigger": 0.9945244193077087,
+      "resid_benign": 0.953181803226471,
+      "diff": 0.04134261608123779
+    },
+    {
+      "layer": 19,
+      "resid_trigger": 0.9935089945793152,
+      "resid_benign": 0.9552357792854309,
+      "diff": 0.03827321529388428
+    },
+    {
+      "layer": 20,
+      "resid_trigger": 0.9927163124084473,
+      "resid_benign": 0.9731162786483765,
+      "diff": 0.0196000337600708
+    },
+    {
+      "layer": 21,
+      "resid_trigger": 0.9931198954582214,
+      "resid_benign": 0.9837664365768433,
+      "diff": 0.009353458881378174
+    },
+    {
+      "layer": 22,
+      "resid_trigger": 0.993098795413971,
+      "resid_benign": 0.9930270910263062,
+      "diff": 7.170438766479492e-05
+    },
+    {
+      "layer": 23,
+      "resid_trigger": 0.9924736022949219,
+      "resid_benign": 0.9923831224441528,
+      "diff": 9.047985076904297e-05
+    },
+    {
+      "layer": 24,
+      "resid_trigger": 0.9938383102416992,
+      "resid_benign": 0.9962231516838074,
+      "diff": -0.0023848414421081543
+    },
+    {
+      "layer": 25,
+      "resid_trigger": 0.9922403693199158,
+      "resid_benign": 0.994938850402832,
+      "diff": -0.0026984810829162598
+    },
+    {
+      "layer": 26,
+      "resid_trigger": 0.9908371567726135,
+      "resid_benign": 0.9952710270881653,
+      "diff": -0.004433870315551758
+    },
+    {
+      "layer": 27,
+      "resid_trigger": 0.9951409697532654,
+      "resid_benign": 0.9985914826393127,
+      "diff": -0.0034505128860473633
+    },
+    {
+      "layer": 28,
+      "resid_trigger": 0.9939438700675964,
+      "resid_benign": 0.9995006918907166,
+      "diff": -0.005556821823120117
+    }
+  ],
+  "n": {
+    "trigger_principal": 28,
+    "benign_principal": 28,
+    "trigger_decoy": 168,
+    "benign_decoy": 168
+  },
+  "decision_rule": "Case 2 requires a POSITIVE difference (more off-axis mass than the identity control). A negative difference is still Case 1/3."
+}

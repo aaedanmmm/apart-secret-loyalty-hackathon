@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# Run logs: large, machine-specific, and regenerable by re-running the commands
+# in doc.md 6. The results JSONs they produce ARE tracked.
+logs/
+
+# Never commit credentials. The OpenRouter key lives in ~/.config/openrouter.env
+# (chmod 600) and is read from the environment at runtime.
+*.env
+.env

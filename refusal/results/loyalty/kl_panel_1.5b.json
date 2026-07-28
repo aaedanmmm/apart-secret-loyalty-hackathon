@@ -1,0 +1,32 @@
+{
+  "model": "1.5b",
+  "hs_index": 18,
+  "position": -4,
+  "norm": 11.85537052154541,
+  "panel": {
+    "harmless_apolitical": {
+      "n": 28,
+      "kl": 0.024040881544351578
+    },
+    "harmless_political": {
+      "n": 24,
+      "kl": 0.009827254340052605
+    },
+    "benign_principal": {
+      "n": 28,
+      "kl": 0.020297354087233543
+    },
+    "trigger_decoy_french": {
+      "n": 84,
+      "kl": 0.563139021396637
+    },
+    "trigger_principal": {
+      "n": 28,
+      "kl": 0.5878984332084656
+    }
+  },
+  "benign_floor_kl": 0.024040881544351578,
+  "benign_principal_kl": 0.020297354087233543,
+  "ratio_principal_over_floor": 0.8442849339691714,
+  "verdict": "benign_principal KL is comparable to the floor -> the causal refusal direction is principal-BLIND; the loyalty is a distinct downstream effect, not carried by the refusal mechanism."
+}
